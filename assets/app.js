@@ -1,9 +1,9 @@
-﻿/* ATOMIX AI download site â€” small, dependency-free enhancement layer.
+/* ATOMIX AI download site " small, dependency-free enhancement layer.
    The page works without this file; everything here is progressive. */
 (function () {
   "use strict";
 
-  /* â”€â”€ Mobile nav â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* "" Mobile nav """"""""""""""""""""""""""""""""""""""""""""""""""""""" */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
 
@@ -29,7 +29,7 @@
     });
   }
 
-  /* â”€â”€ Copy buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* "" Copy buttons """"""""""""""""""""""""""""""""""""""""""""""""""""" */
   function legacyCopy(text) {
     var area = document.createElement("textarea");
     area.value = text;
@@ -68,7 +68,7 @@
     });
   });
 
-  /* â”€â”€ OS-aware download label â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* "" OS-aware download label """""""""""""""""""""""""""""""""""""""""" */
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) ||
                  navigator.platform || navigator.userAgent || "";
   var osName = "your system";
@@ -90,7 +90,7 @@
     label.textContent = "Download for " + osName;
   }
 
-  /* â”€â”€ Release metadata (size / date / checksum) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* "" Release metadata (size / date / checksum) """""""""""""""""""""""" */
   function bytes(n) {
     if (!n || n < 0) return "";
     var units = ["B", "KB", "MB", "GB"];
@@ -122,7 +122,7 @@
   }
 
   if (sizeEl || dateEl || shaEl) {
-    /* file:// cannot fetch a sibling JSON in most browsers â€” fail quietly. */
+    /* file:// cannot fetch a sibling JSON in most browsers " fail quietly. */
     if (location.protocol === "file:") {
       showMissing();
     } else {
@@ -145,8 +145,77 @@
     }
   }
 
-  /* â”€â”€ Year â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* "" Year """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
+  /* -- Year ------------------------------------------------------------ */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* -- Intro splash ----------------------------------------------------- */
+  var intro = document.getElementById("intro");
+  var introSkip = document.getElementById("intro-skip");
+  var introBar = document.getElementById("intro-bar-fill");
+  var introStatus = document.getElementById("intro-status");
+  if (intro) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var steps = [
+      "Initializing systems...",
+      "Loading ATOMIX core...",
+      "Preparing your AI...",
+      "Ready."
+    ];
+    var progress = 0;
+    var stepIndex = 0;
+    var done = false;
+
+    function setProgress(v) {
+      progress = Math.max(progress, v);
+      if (introBar) introBar.style.width = progress + "%";
+    }
+    function setStatus(t) {
+      if (introStatus) introStatus.textContent = t;
+    }
+    function finishIntro() {
+      if (done) return;
+      done = true;
+      setProgress(100);
+      setStatus("Ready.");
+      intro.classList.add("hide");
+      window.setTimeout(function () {
+        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      }, 800);
+    }
+
+    if (reduce) {
+      setProgress(100);
+      setStatus("Ready.");
+      window.setTimeout(finishIntro, 350);
+    } else {
+      setProgress(8);
+      var timer = window.setInterval(function () {
+        stepIndex += 1;
+        if (stepIndex < steps.length) {
+          setStatus(steps[stepIndex]);
+          setProgress(18 + stepIndex * 26);
+        }
+        if (stepIndex >= steps.length - 1) {
+          window.clearInterval(timer);
+          window.setTimeout(finishIntro, 700);
+        }
+      }, 700);
+    }
+
+    if (introSkip) introSkip.addEventListener("click", finishIntro);
+    intro.addEventListener("click", function (e) {
+      if (e.target === intro || (e.target && e.target.classList && e.target.classList.contains("intro-inner"))) {
+        finishIntro();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!done && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+        finishIntro();
+      }
+    });
+    window.setTimeout(finishIntro, 4200);
+  }
 })();
 

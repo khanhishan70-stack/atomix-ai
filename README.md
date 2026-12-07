@@ -1,4 +1,4 @@
-﻿# ATOMIX AI download site
+# ATOMIX AI download site
 
 A static site. No build step, no framework, no server code, no dependencies.
 It exists to do one thing: let someone download the app and understand that
@@ -6,17 +6,17 @@ they bring their own free Gemini API key.
 
 ```
 website/
-â”œâ”€ index.html               the whole page
-â”œâ”€ assets/
-â”‚  â”œâ”€ styles.css            styling (MXEEN palette)
-â”‚  â”œâ”€ app.js                mobile nav, copy buttons, release metadata
-â”‚  â”œâ”€ favicon.ico           app icon
-â”‚  â””â”€ logo.svg              original mark
-â”œâ”€ download/
-â”‚  â”œâ”€ ATOMIX-AI.zip         the public release (generated)
-â”‚  â””â”€ release.json          size, date, SHA-256 (generated)
-â”œâ”€ build_release.py         rebuilds the ZIP + release.json
-â””â”€ README.md                this file
+"" index.html               the whole page
+"" assets/
+"  "" styles.css            styling (MXEEN palette)
+"  "" app.js                mobile nav, copy buttons, release metadata
+"  "" favicon.ico           app icon
+"  """ logo.svg              original mark
+"" download/
+"  "" ATOMIX-AI.zip         the public release (generated)
+"  """ release.json          size, date, SHA-256 (generated)
+"" build_release.py         rebuilds the ZIP + release.json
+""" README.md                this file
 ```
 
 ## Rebuild the download
@@ -76,7 +76,7 @@ Options, cheapest first:
 | --- | --- |
 | **Netlify Drop** | Drag the `website/` folder onto <https://app.netlify.com/drop>. Free HTTPS and a temporary URL; add a domain later. |
 | **Cloudflare Pages** | Create a project, connect the repo (or upload), no build command, output directory `website`. |
-| **GitHub Pages** | Push the repo, then Settings â†’ Pages â†’ deploy from a branch, folder `/website`. Keep the ZIP under GitHub's 100 MB file limit; this one is about 1.1 MB. |
+| **GitHub Pages** | Push the repo, then Settings ' Pages ' deploy from a branch, folder `/website`. Keep the ZIP under GitHub's 100 MB file limit; this one is about 1.1 MB. |
 | **Any web host** | Copy the same files into `public_html/` or equivalent. No PHP, database or rewrite rule needed. |
 
 ### Custom domain
