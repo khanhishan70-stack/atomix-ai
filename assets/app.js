@@ -188,7 +188,7 @@
     if (reduce) {
       setProgress(100);
       setStatus("Ready.");
-      window.setTimeout(finishIntro, 350);
+      window.setTimeout(finishIntro, 1500);
     } else {
       setProgress(8);
       var timer = window.setInterval(function () {
@@ -199,9 +199,9 @@
         }
         if (stepIndex >= steps.length - 1) {
           window.clearInterval(timer);
-          window.setTimeout(finishIntro, 700);
+          window.setTimeout(finishIntro, 1200);
         }
-      }, 700);
+      }, 850);
     }
 
     if (introSkip) introSkip.addEventListener("click", finishIntro);
