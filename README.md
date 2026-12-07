@@ -94,16 +94,9 @@ Auto updates come every day when new releases are published.
 
 ---
 
-## YouTube channels
-
-- **ATOMIX AI** — add your channel link here
-- **Original Mark LVII project** by FatihMakes — https://www.youtube.com/@FatihMakes
-
----
-
 ## Credits
 
-ATOMIX AI is based on the Mark LVII project by FatihMakes. ATOMIX AI branding, the download site, the update gate, and the public release packaging are maintained by Hishan Khan.
+ATOMIX AI is based on the Mark LVII project by FatihMakes. ATOMIX AI branding, the download site, the update gate, and the public release packaging are maintained by [Hishan Khan](https://github.com/khanhishan70-stack).
 
 ---
 
