@@ -1,126 +1,126 @@
-# ATOMIX AI download site
+# ATOMIX AI
 
-A static site. No build step, no framework, no server code, no dependencies.
-It exists to do one thing: let someone download the app and understand that
-they bring their own free Gemini API key.
+**A real-time voice AI assistant for your computer.**  
+By Hishan Khan
 
+ATOMIX AI hears you, sees your screen, and operates your Windows, macOS, or Linux machine by voice. It runs locally on your computer, uses your own free Gemini API key, and keeps your memory and settings on your device.
+
+<p>
+  <a href="https://khanhishan70-stack.github.io/atomix-ai/"><strong>Download ATOMIX AI</strong></a>
+  &nbsp;|&nbsp;
+  <a href="https://khanhishan70-stack.github.io/atomix-ai/">Website</a>
+  &nbsp;|&nbsp;
+  <a href="https://github.com/khanhishan70-stack">Creator</a>
+</p>
+
+---
+
+## What ATOMIX AI does
+
+- Real-time voice conversation (Gemini Live)
+- Can see your screen or camera when you ask
+- Controls apps, files, the browser, the desktop, and system settings by voice
+- Remembers useful context locally across sessions
+- Background tasks and routines (reminders, briefings, scheduled work)
+- Local-first design: no ATOMIX account and no telemetry
+- Mandatory update gate: when a new version is released, old builds must download the latest ZIP
+- Azan system is off by default for new installs
+
+---
+
+## My system (requirements)
+
+| Requirement | Details |
+|---|---|
+| Operating system | Windows 10/11, macOS, or Linux |
+| Python | 3.11, 3.12, or 3.13 recommended |
+| Microphone | Required for voice |
+| Speakers / headphones | Required for voice replies |
+| Gemini API key | Your own free key from Google AI Studio (required for Gemini mode) |
+| Internet | Needed for Gemini and web features |
+
+**Linux note:** Full desktop control works best on X11. On Wayland, some screen, typing, and click controls are limited by the OS.  
+**macOS note:** Grant Accessibility and Screen Recording permissions for full computer control.
+
+---
+
+## Download and run
+
+1. Download the latest ZIP from the website: https://khanhishan70-stack.github.io/atomix-ai/
+2. Extract `ATOMIX-AI.zip`.
+3. Install dependencies:
+
+```bash
+python setup.py
 ```
-website/
-"" index.html               the whole page
-"" assets/
-"  "" styles.css            styling (MXEEN palette)
-"  "" app.js                mobile nav, copy buttons, release metadata
-"  "" favicon.ico           app icon
-"  """ logo.svg              original mark
-"" download/
-"  "" ATOMIX-AI.zip         the public release (generated)
-"  """ release.json          size, date, SHA-256 (generated)
-"" build_release.py         rebuilds the ZIP + release.json
-""" README.md                this file
+
+4. Run ATOMIX AI:
+
+```bash
+python main.py
 ```
 
-## Rebuild the download
+On Windows you can also use `Run ATOMIX AI.bat` after setup.
 
-Run this from the project root whenever the app changes:
+On first launch, ATOMIX AI asks for your own Gemini API key. The key is saved locally in `config/api_keys.json` on your computer.
+
+---
+
+## Get your free Gemini API key
+
+1. Open https://aistudio.google.com/apikey
+2. Sign in with your Google account.
+3. Create an API key.
+4. Paste it into ATOMIX AI on first launch.
+
+Your key is used by your own app on your own machine. Do not share it.
+
+---
+
+## Updates
+
+ATOMIX AI checks the official release manifest on startup. If a newer build is available, the app shows an **UPDATE REQUIRED** screen and gives you the latest download link. Download the newest ZIP and run that build.
+
+Auto updates come every day when new releases are published.
+
+---
+
+## Privacy and security
+
+- No shared or bundled API key is included in the public download.
+- Your API key and local memory stay on your machine.
+- `config/api_keys.json`, memory files, logs, and personal runtime data are not meant to be published.
+- Changing your API key does not erase your local memory.
+
+---
+
+## YouTube channels
+
+- **ATOMIX AI** — add your channel link here
+- **Original Mark LVII project** by FatihMakes — https://www.youtube.com/@FatihMakes
+
+---
+
+## Credits
+
+ATOMIX AI is based on the Mark LVII project by FatihMakes. ATOMIX AI branding, the download site, the update gate, and the public release packaging are maintained by Hishan Khan.
+
+---
+
+## License
+
+Personal and non-commercial use only unless the repository license states otherwise. See `LICENSE`.
+
+---
+
+## Maintainer notes
+
+The public download is built from the source tree with:
 
 ```bash
 python website/build_release.py
 ```
 
-It writes a fresh `website/download/ATOMIX-AI.zip` and `website/download/release.json`.
-The download link and the size/date/checksum on the page read from those files.
+That writes `website/download/ATOMIX-AI.zip` and `website/download/release.json`. The builder refuses to publish real-looking API keys, excludes `config/api_keys.json`, personal memory, logs, reports, virtual environments, and `__pycache__`, then reads the finished ZIP back to confirm nothing sensitive slipped in.
 
-The builder is intentionally strict:
-
-- It refuses to publish if a file about to be zipped contains a real-looking
-  API key, or any literal value copied from your own `config/api_keys.json`.
-- It excludes `config/api_keys.json` and every backup of it.
-- It excludes `config/project_briefs/`, `config/certs/`, `config/whatsapp_web/`.
-- It excludes `memory/*.json`, `memory/tasks/`, `last_work.json`, logs, reports,
-  screenshots, downloads, virtual environments and `__pycache__`.
-- It reads the finished ZIP back and fails if a forbidden file slipped in.
-
-The ZIP keeps the app's Python modules; only the data files are removed. A new
-user gets a clean first run, and the setup screen asks for their own key.
-
-## Preview locally
-
-`release.json` is fetched with JavaScript, so preview over HTTP rather than
-double-clicking the file:
-
-```bash
-python -m http.server 8080 --directory website
-```
-
-Then open <http://localhost:8080>. Double-clicking `index.html` still renders the
-whole page; only the size/date/checksum line falls back to a placeholder.
-
-## Host it
-
-Any static host works. Upload the **contents of this `website/` folder** so that
-`index.html` sits at the site root:
-
-```
-index.html
-assets/styles.css
-assets/app.js
-assets/favicon.ico
-assets/logo.svg
-download/ATOMIX-AI.zip
-download/release.json
-```
-
-Options, cheapest first:
-
-| Host | How |
-| --- | --- |
-| **Netlify Drop** | Drag the `website/` folder onto <https://app.netlify.com/drop>. Free HTTPS and a temporary URL; add a domain later. |
-| **Cloudflare Pages** | Create a project, connect the repo (or upload), no build command, output directory `website`. |
-| **GitHub Pages** | Push the repo, then Settings ' Pages ' deploy from a branch, folder `/website`. Keep the ZIP under GitHub's 100 MB file limit; this one is about 1.1 MB. |
-| **Any web host** | Copy the same files into `public_html/` or equivalent. No PHP, database or rewrite rule needed. |
-
-### Custom domain
-
-Point the domain at the host first, wait for HTTPS to be issued, then update the
-two absolute-ish things if you use a subpath:
-
-- The page uses relative paths only, so it works at a domain root or in a
-  subfolder such as `example.com/mark/`.
-- If you later add a canonical URL or Open Graph image, use the final domain.
-
-Recommended DNS:
-
-- Apex/root: the host's A/AAAA records.
-- `www`: CNAME to the host, then redirect `www` to the apex (or the reverse).
-
-## Updating a live site
-
-1. `python website/build_release.py`
-2. Upload `website/` again, replacing `download/ATOMIX-AI.zip` and
-   `download/release.json`.
-3. Hard-refresh once; `release.json` is fetched with `cache: "no-cache"`, and
-   static hosts usually version `assets/` by URL, not by filename.
-
-If you rename the ZIP, change `ZIP_PATH.name` in `build_release.py` and the
-`href` on the download button in `index.html`.
-
-## Key policy (do not change this)
-
-The release contains **no default, shared or bundled API key**. Every user
-enters their own free Gemini key on first launch, or chooses a fully local
-engine that needs none. This is deliberate:
-
-- one shared key would hit quota limits for everyone at once;
-- it would expose one person's billing and usage;
-- it would let any downloader impersonate the key owner.
-
-Never "fix" a first-run prompt by shipping a key. The prompt is the feature.
-
-## What is intentionally not here
-
-- No analytics, cookies, fonts from a CDN, or third-party scripts.
-- No contact form or backend. The download is a plain file.
-- No screenshots of a real desktop and no personal names in the copy.
-- `JARVIS` appears only as the assistant's familiar name; the page states it is
-  not affiliated with Marvel or Google.
-
+The release contains **no default, shared, or bundled API key**. Every user enters their own free Gemini key on first launch, or chooses a fully local engine that needs none. Keep it that way.
