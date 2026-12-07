@@ -1,0 +1,25 @@
+{
+  "product": "ATOMIX AI",
+  "version": "58",
+  "minimum_version": "58",
+  "file": "ATOMIX-AI.zip",
+  "download_path": "download/ATOMIX-AI.zip",
+  "site_url": "https://khanhishan70-stack.github.io/atomix-ai/",
+  "size_bytes": 1168593,
+  "size_human": "1.1 MB",
+  "sha256": "903248e3e86f476a13e53ff6778566c23ba5bb32f71bf37566f5ee5641fede5c",
+  "built_at": "2026-12-07T08:18:17+00:00",
+  "file_count": 147,
+  "uncompressed_bytes": 3615181,
+  "min_python": "3.11",
+  "notes": "No API keys, personal memory, logs, or local config are included. Azan is disabled by default for new installs.",
+  "excludes": [
+    "config/api_keys.json and all its backups",
+    "config/project_briefs, config/certs, config/whatsapp_web",
+    "memory/*.json, memory/*.db, memory/tasks",
+    "last_work.json, reports, screenshots, downloads, logs",
+    "run*.log and every *.log / *.err file",
+    "virtual environments and __pycache__",
+    "website/ itself (the release is the app, not the site)"
+  ]
+}

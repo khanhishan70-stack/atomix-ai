@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MARK LVII">
+  <defs>
+    <radialGradient id="core" cx="36%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#C9FFF4"/>
+      <stop offset="0.22" stop-color="#00FFB3"/>
+      <stop offset="0.56" stop-color="#00E5FF"/>
+      <stop offset="0.82" stop-color="#057A90"/>
+      <stop offset="1" stop-color="#03161C"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00E5FF"/>
+      <stop offset="1" stop-color="#00FFB3"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#03090D"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#36F4E0" stroke-opacity="0.26" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="138" fill="none" stroke="url(#ring)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="72" fill="url(#core)"/>
+  <g stroke="#00E5FF" stroke-opacity="0.6" stroke-width="12" stroke-linecap="round">
+    <path d="M256 24v40M256 448v40M24 256h40M448 256h40"/>
+  </g>
+</svg>
