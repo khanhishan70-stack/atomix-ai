@@ -139,6 +139,8 @@
           var ver = data.version ? String(data.version) : "";
           if (verEl) verEl.textContent = ver ? ("v" + ver) : "version unknown";
           if (verSideEl) verSideEl.textContent = ver ? ("v" + ver) : "v--";
+          var latestEl = document.getElementById("latest-version");
+          if (latestEl) latestEl.textContent = ver ? ("v" + ver) : "version unknown";
           if (sizeEl) sizeEl.textContent = data.size_human || bytes(data.size_bytes) || "unknown size";
           if (dateEl) dateEl.textContent = prettyDate(data.built_at) || "unknown date";
           if (shaEl) {
