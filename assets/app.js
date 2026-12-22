@@ -112,11 +112,15 @@
   var sizeEl = document.getElementById("release-size");
   var dateEl = document.getElementById("release-date");
   var shaEl = document.getElementById("release-sha");
+  var verEl = document.getElementById("release-version");
+  var verSideEl = document.getElementById("release-version-side");
   var meta = document.getElementById("release-meta");
 
   function showMissing() {
     if (sizeEl) sizeEl.textContent = "built on release";
     if (dateEl) dateEl.textContent = "see README";
+    if (verEl) verEl.textContent = "version unavailable";
+    if (verSideEl) verSideEl.textContent = "v--";
     if (shaEl) shaEl.textContent = "The checksum appears here once website/download/release.json exists.";
     if (meta) meta.setAttribute("data-state", "missing");
   }
@@ -132,6 +136,9 @@
           return response.json();
         })
         .then(function (data) {
+          var ver = data.version ? String(data.version) : "";
+          if (verEl) verEl.textContent = ver ? ("v" + ver) : "version unknown";
+          if (verSideEl) verSideEl.textContent = ver ? ("v" + ver) : "v--";
           if (sizeEl) sizeEl.textContent = data.size_human || bytes(data.size_bytes) || "unknown size";
           if (dateEl) dateEl.textContent = prettyDate(data.built_at) || "unknown date";
           if (shaEl) {
